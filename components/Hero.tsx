@@ -29,6 +29,14 @@ export const Hero: React.FC<HeroProps> = ({ avatarUrl, socials, onViewProjects, 
     }
   }, [avatarUrl]);
 
+  const handleSocialClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string, platform: string) => {
+    // Check if the URL is missing or still set to the default placeholder
+    if (!url || url.includes('your-username')) {
+      e.preventDefault();
+      alert(`Please update your ${platform} URL in metadata.json to link to your actual profile.`);
+    }
+  };
+
   return (
     <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -86,17 +94,35 @@ export const Hero: React.FC<HeroProps> = ({ avatarUrl, socials, onViewProjects, 
 
           <div className="flex justify-center space-x-8 text-slate-400">
             {socials?.github && (
-              <a href={socials.github} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+              <a 
+                href={socials.github} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                onClick={(e) => handleSocialClick(e, socials.github, 'GitHub')}
+                className="hover:text-indigo-400 transition-colors"
+              >
                 <Github className="h-6 w-6" />
               </a>
             )}
             {socials?.linkedin && (
-              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+              <a 
+                href={socials.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                onClick={(e) => handleSocialClick(e, socials.linkedin, 'LinkedIn')}
+                className="hover:text-indigo-400 transition-colors"
+              >
                 <Linkedin className="h-6 w-6" />
               </a>
             )}
             {socials?.twitter && (
-              <a href={socials.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+              <a 
+                href={socials.twitter} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                onClick={(e) => handleSocialClick(e, socials.twitter, 'Twitter')}
+                className="hover:text-indigo-400 transition-colors"
+              >
                 <Twitter className="h-6 w-6" />
               </a>
             )}

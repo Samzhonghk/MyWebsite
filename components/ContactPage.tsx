@@ -39,6 +39,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack, socials }) => 
     });
   };
 
+  const handleSocialClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string, platform: string) => {
+    if (!url || url.includes('your-username')) {
+      e.preventDefault();
+      alert(`Please update your ${platform} URL in metadata.json to link to your actual profile.`);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans">
       {/* Navigation Bar */}
@@ -97,17 +104,35 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack, socials }) => 
               <h3 className="text-lg font-medium text-white mb-4">Connect on Social</h3>
               <div className="flex space-x-4">
                 {socials?.github && (
-                  <a href={socials.github} target="_blank" rel="noopener noreferrer" className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300">
+                  <a 
+                    href={socials.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    onClick={(e) => handleSocialClick(e, socials.github, 'GitHub')}
+                    className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300"
+                  >
                     <Github className="h-5 w-5" />
                   </a>
                 )}
                 {socials?.linkedin && (
-                  <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300">
+                  <a 
+                    href={socials.linkedin} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    onClick={(e) => handleSocialClick(e, socials.linkedin, 'LinkedIn')}
+                    className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300"
+                  >
                     <Linkedin className="h-5 w-5" />
                   </a>
                 )}
                 {socials?.twitter && (
-                  <a href={socials.twitter} target="_blank" rel="noopener noreferrer" className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300">
+                  <a 
+                    href={socials.twitter} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    onClick={(e) => handleSocialClick(e, socials.twitter, 'Twitter')}
+                    className="bg-slate-800 p-3 rounded-full text-slate-400 hover:text-white hover:bg-indigo-600 transition-all duration-300"
+                  >
                     <Twitter className="h-5 w-5" />
                   </a>
                 )}
